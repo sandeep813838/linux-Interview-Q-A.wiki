@@ -1,7 +1,7 @@
 Welcome to the linux-Interview-Q-A wiki!
 -------------------------------------------------------------------
 Linux performance monitoring 
-
+-----------------------------------
 On a very high level, following are the four subsystem needs to be monitored 
 
 cup 
@@ -12,7 +12,7 @@ network
 
 
 CPU 
-
+-----------
 you should under started the four critical performance metrics for CPU - Context switch, run queue 
 , cpu utilization, and load average.
 
@@ -39,6 +39,7 @@ CPU Utilization
    
 
 Load Average
+----------------------
 >This indicate the average cpu load over a specific time period. 
 >For example, a load average of "0.75 1.70 2.10" indicates that load on the system is coming down. 0.75 is load average at last 1min 
 1.70 is at 5min back, 2.10 is at 15mins back.  
@@ -199,7 +200,7 @@ mkfs.ext4 /dev/sdc1
 
 Real time usered commands 
 -------------------
-fdisk -l /dev/sda 
+fdisk -l /dev/sda ############ is the one of the method (only use if partision size 2TB and below.)
 
 parted /dev/sdb 
 
@@ -224,6 +225,7 @@ mk.ext4 /dev/vg_name/lv_name
 
 ----------------------
 LVM management 
+----------------------------
 pvcreate /dev/sdd 
 vgcreate vg-name /dev/sdd -v
 lvcreate -L 1g -n lv-name vg-name 
@@ -347,6 +349,7 @@ Identifying HW
 #dmidecode -t1 
 
 Identifying HW issues
+---------------------------
 
 >mcelog logs and accounts machine checks (in particular memory, IO,and CPU hardware errors) on modern x86 Linux systems.
 > All errors are loggod to /var/log/mcelog or syslog or the journal.
@@ -363,11 +366,13 @@ rasdaeman (relaibility availabilty servicesibilty) - moderen replacement of mcel
 #ras-mc-ctl --errors 
 
 Managing the kernel modules 
+-----------------------------------
 >Its is the main component of most computer systems, It provides the interface b/w the application and the actual data procesing with hardware components. In simple words it provides the hardware control, security, permisions, and allocate resources such as CPU mem ext. 
 
 >Kernal has large part of functionality split out into modules and small pieces of code.
 
 list of loaded moduled 
+--------------------------
 #lsmod 
 # ll /sys/modules/ 
 #modinfo st (detal about module) 
