@@ -4,19 +4,17 @@ Linux performance monitoring
 -----------------------------------
 On a very high level, following are the four subsystem needs to be monitored 
 
-cup 
-memory 
-i/o 
-network 
+cup, memory,i/o,network 
 
 
 
 CPU 
 -----------
-you should under started the four critical performance metrics for CPU - Context switch, run queue 
-, cpu utilization, and load average.
+you should under started the four critical performance metrics for CPU - Context switch, run queue, cpu utilization, and load average.
 
-Context switch : it is process of move the process state to another state (The process of saving the context of one process and loading the
+Context switch :
+-------------
+ it is process of move the process state to another state (The process of saving the context of one process and loading the
 context of another process is known as Context Switching. In simple terms, 
 it is like loading and unloading the process from the running state 
 to the ready state) A higher level of context switching can cause performance issues.  
@@ -26,12 +24,14 @@ We can view the context switches in /proc/pid/status
 
 
 Run queue 
+-----------
 > Run queue indicates the total number of active processes in the current queue for cpu. 
 > When cpu is ready to execute a process, it picks up from the run queue based on the priority of the process (nice value ) 
 > Please note that processes that are in sleep state, or i/o wait state are not in the run queue.
 > So, a higher numbr of processes in the run queue can cause performance issues.
 
 CPU Utilization 
+-------
 > How much of cpu is currently getting used 
 > This is fairly straight forward, We can view the cpu utilization from the top,sar command. 
 > 100% CPU utilization means the system is fully loaded. 
@@ -49,10 +49,16 @@ in the uninterruptable task status.
 Command  to check the cup utilization 
 ----------------------------------
 uptime
+
 top  (id :0.00 or below 90%) --> check the owner of the process and inform them to check (in case of root we need to check) 
+
 ps -eo pmem,pcpu,pid,args |tail -n +2 | sort -rnk 2 | head   ( in sort 2 indicates soring with cpu ) 
+
 sar -u 1 2 ( time inter-well 1 sec 2 count ) 
- ------------------------------------------ 
+
+
+
+
 Memory 
 --------------
 Virtual memory = Physical memory + Swap space 
@@ -80,6 +86,7 @@ check drops and collect the tcpdump logs and share with network team
 
 
 Overview Sysstat package utilities ( it provide the utilities for linux performance monitoring. 
+------------------------------
 this utility provides the below commands 
 . mpstat --> details about cpus (individual or combined)
 .iostat --> reports all statistics about your cpu and io statistics for io devices 
@@ -109,7 +116,8 @@ pidstat -p ALL  (all the process statistics )
 pidstat (only shows the active process ) 
 pidstat -p pid ( to check the specific pid statictics ) 
 
-OVERview of sar 
+OVERview of sar
+-----------------------
 System activity Reporter -SAR 
 >Using sar you can monitor performance of different linux subsystems (CPU, Memory, IO) in real time. 
 > The system Activity Reporter SAR, Can display a lot of informations about your computer and save that info to files for later analysis .
@@ -124,10 +132,11 @@ and sa2 scripts and allows some configurable options for the sar command.
 SAR commands 
 
 cd /usr/lib64/sa
- ll 
- sa1 sa2 
- # ll sa1 ( this script will responsible for generating logs in /var/log/sa/  like sa1 sa2 sa3..sa28)
-  # ll sa2 ( this script will create the summary report file sar1..sar128) 
+
+ls -l 
+sa1 sa2
+ls -l  sa1 ( this script will responsible for generating logs in /var/log/sa/  like sa1 sa2 sa3..sa28)
+ls -l  sa2 ( this script will create the summary report file sar1..sar128) 
 
 Configuring sar after installation of sysstat utility 
 #cd /ect/cron.d/
@@ -378,3 +387,45 @@ list of loaded moduled
 #modinfo st (detal about module) 
 #modprobe st (load module) 
 #modeprobe -r st (unload )
+
+
+1) how to chech the communication between two servers 
+
+For checking server connectivity you have 4 tools at your disposal.
+# ping -c 1 server2 
+#traceroute server2
+# telnet server2 22 
+ssh
+
+ssh can be used in BatchMode to test connectivity. With BatchMode=yes you'll attempt to connect to another server, bypassing the use of username/passwords and only public/private keys. This typically speeds things up quite a bit.
+
+# ssh -o "BatchMode=yes" skinn
+
+
+2)Mem, cpu, io utilization issues and test them with some load, statistics 
+
+=====================RAM======================
+Running out of memory 
+ 
+ 
+Random-access memory is a form of computer data storage that stores data and machine code currently being used.
+
+Swap (virtual Memory ) - part of hard disk, It is just like RAM but slow.
+
+Cache : This memory is typically integrated directly into the CPU chip or placed on a separate chip that has a separate bus interconnect with the CPU.
+the purpose of the cache memory is to store programs instructions and data that are used repeatedly. 
+
+Troubleshooting commands 
+free -m or -h (human readable) 
+top
+vmstat (VMs )
+dmesg |grep -i  "Out of memory" (/var/log/messages or /var/log/syslog)
+memory commitment in configuration /etc/sysctl.config ( for some data bases some memory reservations required )
+
+
+
+
+
+   
+
+
